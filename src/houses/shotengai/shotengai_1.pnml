@@ -271,6 +271,7 @@
             sprite:        spr_shotengai_1_f_signs (LOAD_TEMP(8)); 
             recolour_mode: RECOLOUR_REMAP;
             palette:       recolour_remap + LOAD_TEMP(9);
+            hide_sprite:  construction_state != 3;
         }
     }
 
@@ -303,6 +304,7 @@
             sprite:        spr_shotengai_1_g_signs (LOAD_TEMP(8)); 
             recolour_mode: RECOLOUR_REMAP;
             palette:       recolour_remap + LOAD_TEMP(9);
+            hide_sprite:  construction_state != 3;
         }
     }
 
@@ -335,6 +337,7 @@
             sprite:        spr_shotengai_1_h_signs (LOAD_TEMP(8)); 
             recolour_mode: RECOLOUR_REMAP;
             palette:       recolour_remap + LOAD_TEMP(9);
+            hide_sprite:  construction_state != 3;
         }
     }
 
@@ -367,6 +370,7 @@
             sprite:        spr_shotengai_1_i_signs (LOAD_TEMP(8)); 
             recolour_mode: RECOLOUR_REMAP;
             palette:       recolour_remap + LOAD_TEMP(9);
+            hide_sprite:  construction_state != 3;
         }
     }
 
@@ -684,8 +688,9 @@
             probability:             1;
             years_available:         [1870,0xFFFF];
             minimum_lifetime:        5;
-            availability_mask:       [ALL_TOWNZONES, bitmask(CLIMATE_TEMPERATE, CLIMATE_ARCTIC, ABOVE_SNOWLINE, CLIMATE_TROPIC)];
+            availability_mask:       [bitmask(TOWNZONE_OUTER_SUBURB, TOWNZONE_INNER_SUBURB, TOWNZONE_CENTRE), bitmask(CLIMATE_TEMPERATE, CLIMATE_ARCTIC, CLIMATE_TROPIC, ABOVE_SNOWLINE)];
             building_class:          0;
+            building_flags:          bitmask(HOUSE_FLAG_NOT_SLOPED);
         }
         graphics {
             default:                 switch_shotengai_1_sprites;

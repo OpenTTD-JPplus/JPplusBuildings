@@ -127,7 +127,7 @@
             6:  return 62;
                 return 92;
         }
-    // Fence Colours - Fence Colours Profiles: ['bla0308brn2025', 'brn1823bla0106', 'brn2025bla0106', 'brn686Dbla0106']
+    // Fence Colours
         switch (FEAT_HOUSES, SELF, large_wooden_house_fence_new, getbits(random_bits, 2, 2)) {
             0:  return 15;
             1:  return 29;
@@ -174,9 +174,11 @@
             minimum_lifetime:        5;
             availability_mask:       [bitmask(TOWNZONE_OUTSKIRT, TOWNZONE_EDGE), bitmask(CLIMATE_TEMPERATE, CLIMATE_ARCTIC, ABOVE_SNOWLINE, CLIMATE_TROPIC)];
             building_class:          0;
+            building_flags:          bitmask(HOUSE_FLAG_NOT_SLOPED);
         }
         graphics {
             default:                 switch_large_wooden_house_sprites;
+            construction_check:      HouseOnFlat;
             cargo_production:        func_produce(1,1);
         }
     }
