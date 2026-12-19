@@ -1,0 +1,45 @@
+
+// Checks that dissallow building in centre when not adjacent to building class 355 (e.g. Shirokiya)
+    switch (FEAT_HOUSES,SELF, HouseRankTwoZoneCheckCentre, 
+        IsBuildingClassAdjacent(355)
+        ) {1: return 0; return 1;}
+	
+    
+    switch (FEAT_HOUSES, SELF, HouseRankTwoZoneCheck, town_zone) {
+		TOWNZONE_CENTRE: HouseRankTwoZoneCheckCentre;
+		return 1;
+	}
+
+
+// Houses on Flat Terrain with no passenger service
+    switch (FEAT_HOUSES,SELF, HouseNopassFlat, 
+        !FuncServicePASS() && 
+        nearby_tile_slope(0,0) == SLOPE_FLAT
+        ) {1: return 1; return 0;}
+
+// Houses on Flat Terrain with passenger service     
+    switch (FEAT_HOUSES,SELF, HousePassFlatRankTwo, 
+        FuncServicePASS() && 
+        nearby_tile_slope(0,0) == SLOPE_FLAT
+        ) {1: HouseRankTwoZoneCheck; return 0;}
+
+// Houses on Waterfront with no passenger service
+    switch (FEAT_HOUSES,SELF, HouseWaterfront, 
+        nearby_tile_slope(0,0) != SLOPE_FLAT && 
+        SeaAdjacent() 
+        ) {1: return 1; return 0;}
+
+// Houses on slopes with no passenger service
+    switch (FEAT_HOUSES,SELF, HouseNopassSlopes, 
+        !FuncServicePASS() && 
+        nearby_tile_slope(0,0) != SLOPE_FLAT && 
+        !SeaAdjacent() 
+        ) {1: return 1; return 0;}
+
+// Houses on slopes with passenger service
+    switch (FEAT_HOUSES,SELF, HousePassSlopesRankTwo, 
+        FuncServicePASS() && 
+        nearby_tile_slope(0,0) != SLOPE_FLAT &&
+        !SeaAdjacent()
+        ) {1: HouseRankTwoZoneCheck; return 0;}
+        
